@@ -7,7 +7,7 @@
 
 # Configurations 
 
-project_dir <- "R:/austausch/Erdmann/gpt_screening"
+project_dir <- <path to project>
 abstract_file <- "abstracts_test.txt"
 instruction_file <- "instructions_screening.txt"
 
