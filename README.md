@@ -1,19 +1,33 @@
-This is a documentation of the code for screening abstracts with GPT5.
+# Documentation for Screening Abstracts with GPT-5
 
+This codebase is used for screening abstracts with GPT-5.
 
-The used models are gpt-5-mini and gpt-5 with the following configurations:
-"-c", 16384		(max context token per batch, generous)
-"-n", 12000		(max output token per batch, generous)
---temp, 0		(purely deterministic)
---no-display-prompt	(prompt is not displayed)
---no-perf		(performance stats are not displayed)
--no-conv		(no conversation, plain completion)
--st			(single turn, stops after one answer)
-(these can be found in the "call_gpt" function in "screening_functions.R")
+## Models and Configuration
+The used models are:
+- `gpt-5-mini`
+- `gpt-5`
 
+With the following configurations:
+- `-c 16384`  
+  Maximum context tokens per batch (generous)
+- `-n 12000`  
+  Maximum output tokens per batch (generous)
+- `--temp 0`  
+  Purely deterministic
+- `--no-display-prompt`  
+  Prompt is not displayed
+- `--no-perf`  
+  Performance stats are not displayed
+- `--no-conv`  
+  No conversation, plain completion
+- `-st`  
+  Single turn, stops after one answer
+  
+These can be found in the `call_gpt` function in `screening_functions.R`.
 
-File structure:
+## File Structure
 
+```text
 .Renviron
 
 scripts/
@@ -26,48 +40,45 @@ inputs/
 
 outputs/
   <to be filled>
+```
 
+## Before First Usage
+Set the OpenAI API key in the `.Renviron` file.
 
+## Files
 
-Before first usage:
-Set OpenAI API key in the .Renviron file
+### `scripts/screening_pipeline.R`
+This is the starting point of the screening process. Execute the whole file.
 
+#### Configuration
+- `project_dir <- <directory of project>`
+- `abstract_file <- <filename of abstract file>`  
+  Located in the `inputs` folder
+- `instruction_file <- <filename of instructions file>`  
+  Located in the `inputs` folder
+- `model <- "gpt-5-mini"` or `"gpt-5"`
+- `k <- <number of abstracts per batch>`  
+  Works best with `1`
 
+### `scripts/screening_functions.R`
+Contains all functions relevant for the screening process.
 
-Files:
+### `inputs/screening_instructions.txt`
+Prompt for the LLM, including JSON output format.
 
-
-scripts/screening_pipeline.R:
-From here the screening process is startet. Execute the whole file.
-
-Configurations:
-project_dir <- <directory of project>
-abstract_file <- <filename of abstract file> (in input folder)
-instruction_file <- <filename of instructions file> (in input folder)
-model <- "gpt-5-mini" or "gpt-5"
-k <- <number of abstracts per batch> (works best with 1)
-
-
-
-scripts/screening_functions.R:
-Contains all functions relevant for the screening process
-
-
-inputs/screening_instructions.txt
-Prompt for LLM including json output format.
-
-inputs/abstracts.txt
+### `inputs/abstracts.txt`
 Contains all abstracts to be screened, separated by two blank lines.
 
+## Output Files
 
-outputs/<exp_output_folder_name>/
-Contains all produced outputs
+### `outputs/<exp_output_folder_name>/`
+Contains all produced outputs.
 
-outputs/<exp_output_folder_name>/logs/pipeline.out
-Outcome of each batch
+#### `outputs/<exp_output_folder_name>/logs/pipeline.out`
+Outcome of each batch.
 
-outputs/<exp_output_folder_name>/faulty_json/
-Contains the LLM outputs that failed to convert to json
+#### `outputs/<exp_output_folder_name>/faulty_json/`
+Contains the LLM outputs that failed to convert to JSON.
 
-outputs/<exp_output_folder_name>/results.csv
-Screening results, download and open in Excel
+#### `outputs/<exp_output_folder_name>/results.csv`
+Screening results. Download and open in Excel.
