@@ -8,10 +8,11 @@
 # Configurations 
 
 project_dir <- "R:/austausch/Erdmann/gpt_screening"
-model <- "gpt-5-mini"
-k <- 1
 abstract_file <- "abstracts_test.txt"
 instruction_file <- "instructions_screening.txt"
+
+model <- "gpt-5-mini"
+k <- 1
 
 # --------------------------------------------
 
