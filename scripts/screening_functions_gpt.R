@@ -211,7 +211,6 @@ call_gpt <- function(prompt,
                            model = model,
                            # Key from environment
                            api_key = Sys.getenv("OPENAI_API_KEY"),
-                           temp = 0,
                            seed = 42,
                            n_predict = 2000,
                            max_retries = 5) {
@@ -256,7 +255,6 @@ call_gpt <- function(prompt,
         content = prompt2
       )
     ),
-    #temperature = temp,
     max_completion_tokens = as.integer(n_predict),
     seed = as.integer(seed)
   )
